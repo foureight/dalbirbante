@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SiteContent } from "@/lib/types";
 import { FooterGoodbye } from "@/components/footer-goodbye";
+import { CookieSettingsLink } from "@/components/cookie-consent";
 
 function FacebookIcon() {
   return (
@@ -120,6 +121,15 @@ export function SiteFooter({ content }: { content: SiteContent }) {
         <div className="site-max mx-auto flex w-full flex-col items-start justify-between gap-3 px-5 py-5 text-left text-sm md:flex-row md:items-center md:px-10 md:text-base">
           <p>
             © {year} {site.brandName}
+            {" · "}
+            <Link
+              href="/cookies"
+              className="underline underline-offset-4 transition hover:opacity-80"
+            >
+              Cookies
+            </Link>
+            {" · "}
+            <CookieSettingsLink className="underline underline-offset-4 transition hover:opacity-80" />
           </p>
           <p>
             design, programing a SEO / GEO{" "}
